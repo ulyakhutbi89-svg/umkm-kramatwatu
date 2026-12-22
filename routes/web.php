@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,4 +58,29 @@ Route::get('/produk/{id}', function ($id) {
 
 })->whereNumber('id')->name('produk.detail');
 
+Route::middleware('auth')->group(function () {
+
+    Route::get('/keranjang', [CartController::class, 'index'])
+        ->name('keranjang');
+
+    Route::post('/keranjang/tambah', [CartController::class, 'store'])
+        ->name('keranjang.tambah');
+
+    Route::delete('/keranjang/{id}', [CartController::class, 'destroy'])
+        ->name('keranjang.hapus');
+
+});
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+    Route::get('/pesanan/{id}/sukses', [CheckoutController::class, 'sukses'])
+        ->name('pesanan.sukses');
+
+});
 require __DIR__.'/auth.php';
