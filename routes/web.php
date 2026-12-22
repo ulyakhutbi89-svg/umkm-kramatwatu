@@ -15,8 +15,14 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
-});
+
+    $products = DB::table('products')
+        ->where('status_tersedia', true)
+        ->get();
+
+    return view('katalog', compact('products'));
+
+})->name('katalog');
 
 Route::get('/dashboard', function () {
     $role = auth()->user()->role;
@@ -35,5 +41,19 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/produk/{id}', function ($id) {
+
+    $product = DB::table('products')
+        ->where('id', $id)
+        ->first();
+
+    if (!$product) {
+        abort(404);
+    }
+
+    return view('detail-produk', compact('product'));
+
+})->whereNumber('id')->name('produk.detail');
 
 require __DIR__.'/auth.php';
