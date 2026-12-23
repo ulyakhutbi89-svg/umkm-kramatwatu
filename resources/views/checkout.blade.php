@@ -185,6 +185,7 @@
             <div id="pengiriman" style="display: none;">
 
                 <!-- PILIHAN DESA -->
+                 {{-- PILIHAN 15 DESA KECAMATAN KRAMATWATU --}}
                 <label for="desa">Pilih Desa</label>
 
                 <select name="village_id" id="desa">

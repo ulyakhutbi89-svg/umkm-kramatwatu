@@ -139,7 +139,7 @@ class CheckoutController extends Controller
             return $orderId;
         });
 
-        return redirect()->route('pesanan.sukses', $orderId);
+        return redirect()->route('pembayaran.form', $orderId);
     }
 
     public function sukses($id)
